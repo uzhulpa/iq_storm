@@ -1,0 +1,67 @@
+﻿<Page x:Class="IQStorm.WPFClient.Views.ResultsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:IQStorm.WPFClient.Views"
+      xmlns:viewmodels="clr-namespace:IQStorm.WPFClient.ViewModels"
+      xmlns:views="clr-namespace:IQStorm.WPFClient.Views"
+      xmlns:services="clr-namespace:IQStorm.WPFClient.Services"
+      mc:Ignorable="d" 
+      d:DesignHeight="600" d:DesignWidth="800"
+      Background="White">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0"
+                Orientation="Horizontal"
+                HorizontalAlignment="Center"
+                Margin="5">
+            <TextBlock Text="IQ"
+                   Foreground="#F78211"
+                   FontSize="30"
+                   FontFamily="Gluten"
+                   FontWeight="Bold"/>
+            <TextBlock Text="Storm"
+                   Foreground="#102D4B"
+                   FontSize="30"
+                   FontFamily="Gluten"
+                   FontWeight="Bold"/>
+        </StackPanel>
+        <StackPanel Grid.Row="1" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock Text="{Binding RoomName}"
+                   FontFamily="Gluten"
+                   FontSize="20"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,2,0,0">
+                <TextBlock Text="Участников:" Margin="0,0,5,0"/>
+                <TextBlock Text="{Binding MembersCount}"/>
+            </StackPanel>
+        </StackPanel>
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width=".1*"/>
+                <ColumnDefinition Width=".2*"/>
+            </Grid.ColumnDefinitions>
+            <Grid Margin="5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Button Grid.Row="1" Content="Выйти" Padding="5" Command="{Binding ExitRoomCommand}"/>
+            </Grid>
+            <DataGrid Grid.Column="1" ItemsSource="{Binding Members}" AutoGenerateColumns="False" HeadersVisibility="Column"
+                  CanUserAddRows="False" IsReadOnly="True" Height="Auto" Margin="5">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Имя" Binding="{Binding UserName}" Width="*" Foreground="#102D4B"/>
+                    <DataGridTextColumn Header="Очки" Binding="{Binding Score}" Width="*" Foreground="#102D4B"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </Grid>
+</Page>
