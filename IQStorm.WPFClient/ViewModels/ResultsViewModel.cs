@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using IQStorm.Shared.DTO;
 using IQStorm.Shared.Enums;
 using IQStorm.Shared.Messages;
@@ -77,12 +78,33 @@ namespace IQStorm.WPFClient.ViewModels
                         HandleGetResults(serverMessage);
                         break;
 
+                    case MessageType.ExitRoom:
+                        HandleExitRoom(serverMessage);
+                        break;
+
                     default:
                         break;
                 }
             }
             catch (Exception ex)
             {
+                StatusMessage = $"Возникла непредвиденная ошибка: {ex.Message}";
+            }
+        }
+
+        private void HandleExitRoom(ServerMessage message)
+        {
+            var exitRoomResponse = JsonSerializer.Deserialize<ExitRoomResponse>(message.PayloadJson);
+
+            if (exitRoomResponse == null)
+            {
+                return;
+            }
+
+            if (exitRoomResponse.Success)
+            {
+                _client.CurrentRoomId = null;
+                OnExitRoom?.Invoke();
             }
         }
 
@@ -108,6 +130,27 @@ namespace IQStorm.WPFClient.ViewModels
             }
 
             return;
+        }
+
+        // реле команда при нажатии на кнопку "выйти"
+        [RelayCommand]
+        private async Task ExitRoom()
+        {
+            StatusMessage = string.Empty;
+
+            var exitRoomRequest = new ExitRoomRequest
+            {
+                UserId = _client.CurrentUserId.Value,
+                RoomId = _client.CurrentRoomId.Value
+            };
+
+            var message = new ClientMessage
+            {
+                MessageType = MessageType.ExitRoom,
+                PayloadJson = JsonSerializer.Serialize(exitRoomRequest)
+            };
+
+            await _client.SendAsync(message);
         }
     }
 }

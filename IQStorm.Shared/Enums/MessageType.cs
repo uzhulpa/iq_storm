@@ -5,6 +5,7 @@
         Login,
         Register,
         GetRooms,
+        GetMaxNumberOfQuestions,
         CreateRoom,
         JoinRoom,
         GetRoom,

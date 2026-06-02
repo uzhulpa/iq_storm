@@ -36,6 +36,9 @@ namespace IQStorm.WPFClient.ViewModels
         private string _statusMessage;
 
         [ObservableProperty]
+        private string _answerResultMessage;
+
+        [ObservableProperty]
         private bool _isAnswerSelected;
 
         public Action<MultipleChoiseQuestionDTO>? OnMultipleChoiseQuestionReceived { get; set; }
@@ -49,6 +52,7 @@ namespace IQStorm.WPFClient.ViewModels
             _initialSeconds = questionDTO.TimeLeft;
             SecondsLeft = questionDTO.TimeLeft;
             TimeDisplay = $"{SecondsLeft / 60}:{SecondsLeft % 60:D2}";
+            AnswerResultMessage = string.Empty;
 
             // Инициализируем варианты ответов
             AnswerOptions = questionDTO.AnswerOptions
@@ -97,6 +101,8 @@ namespace IQStorm.WPFClient.ViewModels
         {
             QuestionText = string.Empty;
             ImageBase64 = null;
+            StatusMessage = string.Empty;
+            AnswerResultMessage = string.Empty;
             AnswerOptions.Clear();
             _timer.Stop();
         }
@@ -134,6 +140,13 @@ namespace IQStorm.WPFClient.ViewModels
 
                     case MessageType.QuizFinished:
                         HandleQuizFinished(serverMessage);
+                        break;
+
+                    case MessageType.ChoiseAnswer:
+                        HandleChoiseAnswer(serverMessage);
+                        break;
+
+                    case MessageType.TextAnswer:
                         break;
 
                     default:
@@ -199,6 +212,23 @@ namespace IQStorm.WPFClient.ViewModels
             OnQuizFinished?.Invoke();
         }
 
+        private void HandleChoiseAnswer(ServerMessage message)
+        {
+            var sendChoiseAnswerResponse = JsonSerializer.Deserialize<SendChoiseAnswerResponse>(message.PayloadJson);
+
+            if (sendChoiseAnswerResponse.Success)
+            {
+                if (sendChoiseAnswerResponse.IsCorrect)
+                {
+                    AnswerResultMessage = "Ваш ответ верный!";
+
+                    return;
+                }
+
+                AnswerResultMessage = $"Ваш ответ неверный. Правильный ответ: \"{sendChoiseAnswerResponse.CorrectAnswer}\"";
+            }
+        }
+
         public void Dispose()
         {
             _timer.Tick -= Timer_Tick;
@@ -219,7 +249,7 @@ namespace IQStorm.WPFClient.ViewModels
                 AnswerIndex = index
             };
 
-            _client.SendMessage(MessageType.ChoiseAnswer, sendChoiseAnswerRequest);
+            await _client.SendMessage(MessageType.ChoiseAnswer, sendChoiseAnswerRequest);
 
             StatusMessage = $"Выбран ответ {index + 1}";
         }
@@ -227,7 +257,7 @@ namespace IQStorm.WPFClient.ViewModels
 
     public class AnswerOption : ObservableObject
     {
-        public string Text { get; set; }
+        public string Text { get; set; } = string.Empty;
         public int Index { get; set; }
     }
 }

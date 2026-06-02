@@ -9,12 +9,12 @@ namespace IQStorm.Server.Managers
         private static readonly List<QuizGame> _quizGames = new();
         private static readonly object _locker = new();
 
-        public static Guid? CreateQuizGame()
+        public static Guid? CreateQuizGame(int numberOfQuestions)
         {
             var quizGame = new QuizGame
             {
                 QuizGameId = Guid.NewGuid(),
-                Questions = GetQuestions(3),
+                Questions = GetQuestions(numberOfQuestions),
                 CurrentQuestionIndex = -1,
             };
 
@@ -24,6 +24,13 @@ namespace IQStorm.Server.Managers
             }
 
             return quizGame.QuizGameId;
+        }
+
+        public static int GetNumberOfQuestions()
+        {
+            var questions = DataStorageService.LoadQuestions();
+
+            return questions.Count;
         }
 
         public static List<Question> GetQuestions(int quantity)
@@ -121,9 +128,10 @@ namespace IQStorm.Server.Managers
             return true;
         }
 
-        public static bool ProcessChoiseAnswer(Guid quizGameId, Guid userId, int answerIndex, out bool isCorrect, out string error)
+        public static bool ProcessChoiseAnswer(Guid quizGameId, Guid userId, int answerIndex, out bool isCorrect, out string correctAnswer, out string error)
         {
             isCorrect = false;
+            correctAnswer = string.Empty;
             error = string.Empty;
 
             var quizGame = GetQuizGameByQuizGameId(quizGameId);
@@ -155,6 +163,7 @@ namespace IQStorm.Server.Managers
 
             // Проверяем правильность ответа
             isCorrect = answerIndex == mcQuestion.CorrectAnswerIndex;
+            correctAnswer = mcQuestion.AnswerOptions[mcQuestion.CorrectAnswerIndex];
 
             // Сохраняем ответ пользователя
             if (!quizGame.Answers.ContainsKey(userId))
@@ -172,9 +181,10 @@ namespace IQStorm.Server.Managers
             return true;
         }
 
-        public static bool ProcessTextAnswer(Guid quizGameId, Guid userId, string userAnswer, out bool isCorrect, out string error)
+        public static bool ProcessTextAnswer(Guid quizGameId, Guid userId, string userAnswer, out bool isCorrect, out string correctAnswer, out string error)
         {
             isCorrect = false;
+            correctAnswer = string.Empty;
             error = string.Empty;
 
             var quizGame = GetQuizGameByQuizGameId(quizGameId);
@@ -205,7 +215,8 @@ namespace IQStorm.Server.Managers
             }
 
             // Проверяем правильность ответа
-            isCorrect = userAnswer == mcQuestion.CorrectAnswer;
+            isCorrect = userAnswer.ToLower().Trim() == mcQuestion.CorrectAnswer.ToLower();
+            correctAnswer = mcQuestion.CorrectAnswer;
 
             // Сохраняем ответ пользователя
             if (!quizGame.Answers.ContainsKey(userId))

@@ -25,7 +25,7 @@ namespace IQStorm.WPFClient.Views
         {
             InitializeComponent();
 
-            var viewModel = new RoomViewModel();
+            var viewModel = new ResultsViewModel();
 
             viewModel.OnExitRoom = NavigateToMain;
 

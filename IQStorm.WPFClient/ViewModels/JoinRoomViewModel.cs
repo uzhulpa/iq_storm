@@ -79,7 +79,6 @@ namespace IQStorm.WPFClient.ViewModels
                         break;
 
                     default:
-                        StatusMessage = $"Неизвестный тип сообщения от сервера: {serverMessage.MessageType}";
                         break;
                 }
             }

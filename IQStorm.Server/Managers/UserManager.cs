@@ -23,6 +23,24 @@ namespace IQStorm.Server.Managers
                 return false;
             }
 
+            if (!InputValidator.ValidateUsername(username, out string usernameMsg))
+            {
+                errorMessage = usernameMsg;
+
+                Logger.Log($"Попытка регистрации. Никнейм для пользователя \"{username}\" не соответствует требованиям: {usernameMsg}", LogType.Warning);
+
+                return false;
+            }
+
+            if (!InputValidator.ValidatePassword(password, out string passwordMsg))
+            {
+                errorMessage = passwordMsg;
+
+                Logger.Log($"Попытка регистрации. Пароль для пользователя \"{username}\" не соответствует требованиям: {passwordMsg}", LogType.Warning);
+
+                return false;
+            }
+
             var salt = PasswordUtils.GenerateSalt();
             var passwordHash = PasswordUtils.HashPassword(password, salt);
 

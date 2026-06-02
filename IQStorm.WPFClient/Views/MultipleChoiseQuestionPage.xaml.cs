@@ -38,7 +38,7 @@ namespace IQStorm.WPFClient.Views
 
         private void NavigateToResultsPage()
         {
-            //NavigationService?.Navigate(new ResultsPage());
+            NavigationService?.Navigate(new ResultsPage());
         }
 
         private void UpdateQuestion(MultipleChoiseQuestionDTO questionDTO)
@@ -48,8 +48,6 @@ namespace IQStorm.WPFClient.Views
 
         private void NavigateToTextInputQuestion(TextInputQuestionDTO questionDTO)
         {
-
-
             NavigationService?.Navigate(new TextInputQuestionPage(questionDTO));
         }
     }

@@ -36,6 +36,9 @@ namespace IQStorm.WPFClient.ViewModels
         private string _statusMessage;
 
         [ObservableProperty]
+        private string _answerResultMessage;
+
+        [ObservableProperty]
         private bool _isAnswerSended;
 
         public Action<MultipleChoiseQuestionDTO>? OnMultipleChoiseQuestionReceived { get; set; }
@@ -49,6 +52,8 @@ namespace IQStorm.WPFClient.ViewModels
 
             _initialSeconds = questionDTO.TimeLeft;
             SecondsLeft = questionDTO.TimeLeft;
+            TimeDisplay = $"{SecondsLeft / 60}:{SecondsLeft % 60:D2}";
+            AnswerResultMessage = string.Empty;
 
             UserAnswer = string.Empty;
             StatusMessage = string.Empty;
@@ -119,6 +124,13 @@ namespace IQStorm.WPFClient.ViewModels
                         HandleQuizFinished(serverMessage);
                         break;
 
+                    case MessageType.ChoiseAnswer:
+                        break;
+
+                    case MessageType.TextAnswer:
+                        HandleTextAnswer(serverMessage);
+                        break;
+
                     default:
                         break;
                 }
@@ -136,6 +148,7 @@ namespace IQStorm.WPFClient.ViewModels
             SecondsLeft = questionDTO.TimeLeft;
             IsAnswerSended = false;
             StatusMessage = string.Empty;
+            AnswerResultMessage = string.Empty;
 
             UserAnswer = string.Empty;
 
@@ -177,6 +190,22 @@ namespace IQStorm.WPFClient.ViewModels
             OnQuizFinished?.Invoke();
         }
 
+        private void HandleTextAnswer(ServerMessage message)
+        {
+            var sendTextAnswerResponse = JsonSerializer.Deserialize<SendTextAnswerResponse>(message.PayloadJson);
+
+            if (sendTextAnswerResponse.Success)
+            {
+                if (sendTextAnswerResponse.IsCorrect)
+                {
+                    AnswerResultMessage = "Ваш ответ верный!";
+                    return;
+                }
+
+                AnswerResultMessage = $"Ваш ответ неверный. Правильный ответ: \"{sendTextAnswerResponse.CorrectAnswer}\"";
+            }
+        }
+
         public void Dispose()
         {
             _timer.Tick -= Timer_Tick;
@@ -194,12 +223,12 @@ namespace IQStorm.WPFClient.ViewModels
             {
                 UserId = _client.CurrentUserId.Value,
                 RoomId = _client.CurrentRoomId.Value,
-                UserAnswer = this.UserAnswer
+                UserAnswer = this.UserAnswer.Trim()
             };
 
             _client.SendMessage(MessageType.TextAnswer, sendTextAnswerRequest);
 
-            StatusMessage = $"Отправлен ответ \"{this.UserAnswer}\"";
+            StatusMessage = $"Отправлен ответ \"{this.UserAnswer.Trim()}\"";
         }
     }
 }

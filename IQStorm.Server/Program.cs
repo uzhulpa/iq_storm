@@ -119,6 +119,166 @@ public class Program
             Type = QuestionType.TextInput,
             SecondsPerQuestion = 40,
             CorrectAnswer = "инкапсуляция"
+        },
+        new MultipleChoiseQuestion
+        {
+            QuestionId = Guid.NewGuid(),
+            QuestionText = "Какой протокол обеспечивает надежную доставку данных с установкой соединения?",
+            Type = QuestionType.MultipleChoice,
+            SecondsPerQuestion = 15,
+            AnswerOptions = new List<string> { "TCP", "UDP", "ICMP", "DHCP" },
+            CorrectAnswerIndex = 0
+        },
+        new MultipleChoiseQuestion
+        {
+            QuestionId = Guid.NewGuid(),
+            QuestionText = "Какой уровень модели OSI отвечает за маршрутизацию пакетов между сетями?",
+            Type = QuestionType.MultipleChoice,
+            SecondsPerQuestion = 15,
+            AnswerOptions = new List<string> { "Физический", "Канальный", "Сетевой", "Транспортный" },
+            CorrectAnswerIndex = 4
+        },
+        new MultipleChoiseQuestion
+        {
+            QuestionId = Guid.NewGuid(),
+            QuestionText = "Какой протокол используется для преобразования доменных имен в IP-адреса?",
+            Type = QuestionType.MultipleChoice,
+            SecondsPerQuestion = 15,
+            AnswerOptions = new List<string> { "SMTP", "DNS", "HTTP", "FTP" },
+            CorrectAnswerIndex = 1
+        },
+        new MultipleChoiseQuestion
+        {
+            QuestionId = Guid.NewGuid(),
+            QuestionText = "Какой принцип ООП позволяет классу наследовать свойства и методы другого класса?",
+            Type = QuestionType.MultipleChoice,
+            SecondsPerQuestion = 15,
+            AnswerOptions = new List<string> { "Полиморфизм", "Инкапсуляция", "Абстракция", "Наследование" },
+            CorrectAnswerIndex = 3
+        },
+        new MultipleChoiseQuestion
+        {
+            QuestionId = Guid.NewGuid(),
+            QuestionText = "Какой цветовой модели НЕТ в компьютерной графике?",
+            Type = QuestionType.MultipleChoice,
+            SecondsPerQuestion = 15,
+            AnswerOptions = new List<string> { "RGB", "RYB", "HSV", "CMYK" },
+            CorrectAnswerIndex = 1
+        },
+        new MultipleChoiseQuestion
+        {
+            QuestionId = Guid.NewGuid(),
+            QuestionText = "Какой формат изображения поддерживает прозрачность (альфа-канал)?",
+            Type = QuestionType.MultipleChoice,
+            SecondsPerQuestion = 15,
+            AnswerOptions = new List<string> { "GIF (1-битная прозрачность)", "JPEG", "PNG", "BMP" },
+            CorrectAnswerIndex = 2
+        },
+        new MultipleChoiseQuestion
+        {
+            QuestionId = Guid.NewGuid(),
+            QuestionText = "Какой модификатор доступа в C# делает член класса доступным только внутри сборки?",
+            Type = QuestionType.MultipleChoice,
+            SecondsPerQuestion = 15,
+            AnswerOptions = new List<string> { "internal", "public", "private", "protected" },
+            CorrectAnswerIndex = 0
+        },
+        new MultipleChoiseQuestion
+        {
+            QuestionId = Guid.NewGuid(),
+            QuestionText = "Что такое \"полиморфизм\" в ООП?",
+            Type = QuestionType.MultipleChoice,
+            SecondsPerQuestion = 15,
+            AnswerOptions = new List<string> { "Наследование свойств базового класса", "Инкапсуляция данных", "Сокрытие реализации", "Разное поведение объектов" },
+            CorrectAnswerIndex = 3
+        },
+        new TextInputQuestion
+        {
+            QuestionId = Guid.NewGuid(),
+            QuestionText = "Какой стандартный порт используется для HTTP-соединений?",
+            Type = QuestionType.TextInput,
+            SecondsPerQuestion = 20,
+            CorrectAnswer = "80"
+        },
+        new TextInputQuestion
+        {
+            QuestionId = Guid.NewGuid(),
+            QuestionText = "Как называется протокол, используемый для динамического назначения IP-адресов в сети?",
+            Type = QuestionType.TextInput,
+            SecondsPerQuestion = 30,
+            CorrectAnswer = "DHCP"
+        },
+        new TextInputQuestion
+        {
+            QuestionId = Guid.NewGuid(),
+            QuestionText = "Какой ключевое слово в C# используется для создания класса, который нельзя наследовать?",
+            Type = QuestionType.TextInput,
+            SecondsPerQuestion = 30,
+            CorrectAnswer = "sealed"
+        },
+        new TextInputQuestion
+        {
+            QuestionId = Guid.NewGuid(),
+            QuestionText = "Какой метод в C# является точкой входа в программу?",
+            Type = QuestionType.TextInput,
+            SecondsPerQuestion = 20,
+            CorrectAnswer = "Main"
+        },
+        new TextInputQuestion
+        {
+            QuestionId = Guid.NewGuid(),
+            QuestionText = "Какой формат данных чаще всего используется для передачи структурированной информации в веб-API?",
+            Type = QuestionType.TextInput,
+            SecondsPerQuestion = 30,
+            CorrectAnswer = "JSON"
+        },
+        new TextInputQuestion
+        {
+            QuestionId = Guid.NewGuid(),
+            QuestionText = "Какой формат изображения использует сжатие с потерями?",
+            Type = QuestionType.TextInput,
+            SecondsPerQuestion = 30,
+            CorrectAnswer = "JPEG"
+        },
+        new TextInputQuestion
+        {
+            QuestionId = Guid.NewGuid(),
+            QuestionText = "Какой паттерн проектирования (англ.) гарантирует, что у класса есть только один экземпляр?",
+            Type = QuestionType.TextInput,
+            SecondsPerQuestion = 30,
+            CorrectAnswer = "Singleton"
+        },
+        new TextInputQuestion
+        {
+            QuestionId = Guid.NewGuid(),
+            QuestionText = "Как называется минимальный элемент растрового изображения?",
+            Type = QuestionType.TextInput,
+            SecondsPerQuestion = 15,
+            CorrectAnswer = "Пиксель"
+        },
+        new TextInputQuestion
+        {
+            QuestionId = Guid.NewGuid(),
+            QuestionText = "Как называются линии (мн. ч.), из которых состоят векторные изображения?",
+            Type = QuestionType.TextInput,
+            SecondsPerQuestion = 25,
+            CorrectAnswer = "Сплайны"
+        },
+        new TextInputQuestion
+        {
+            QuestionId = Guid.NewGuid(),
+            QuestionText = "Какой формат векторной графики самый распространенный?",
+            Type = QuestionType.TextInput,
+            SecondsPerQuestion = 30,
+            CorrectAnswer = "SVG"
+        },
+        new TextInputQuestion
+        {
+            QuestionId = Guid.NewGuid(),
+            QuestionText = "Какая цветовая модель используется в мониторах?",
+            Type = QuestionType.TextInput,
+            SecondsPerQuestion = 25,
+            CorrectAnswer = "RGB"
         }
 };
 

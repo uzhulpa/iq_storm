@@ -17,6 +17,12 @@ namespace IQStorm.WPFClient.ViewModels
         private string _roomName;
 
         [ObservableProperty]
+        private int? _numberOfQuestions = 5;
+
+        [ObservableProperty]
+        private int _maxNumberOfQuestions;
+
+        [ObservableProperty]
         private bool _isPrivate;
 
         [ObservableProperty]
@@ -32,7 +38,7 @@ namespace IQStorm.WPFClient.ViewModels
         {
             RoomName = string.Empty;
             RoomPassword = string.Empty;
-            StatusMessage = "Введите название комнаты и пароль (опционально) для создания комнаты.";
+            StatusMessage = "Введите название комнаты, количество вопросов и пароль (опционально) для создания комнаты.";
 
             _client = TcpClientService.Instance;
 
@@ -43,6 +49,21 @@ namespace IQStorm.WPFClient.ViewModels
                     HandleServerMessage(message);
                 });
             };
+
+            _ = GetMaxNumberOfQuestions();
+        }
+
+        private async Task GetMaxNumberOfQuestions()
+        {
+            var getNumberOfQuestionsRequest = new GetNumberOfQuestionsRequest { };
+
+            var message = new ClientMessage
+            {
+                MessageType = MessageType.GetMaxNumberOfQuestions,
+                PayloadJson = JsonSerializer.Serialize(getNumberOfQuestionsRequest)
+            };
+
+            await _client.SendAsync(message);
         }
 
         private void HandleServerMessage(string message)
@@ -65,8 +86,11 @@ namespace IQStorm.WPFClient.ViewModels
                         HandleCreateRoom(serverMessage);
                         break;
 
+                    case MessageType.GetMaxNumberOfQuestions:
+                        HandleGetMaxNumberOfQuestions(serverMessage);
+                        break;
+
                     default:
-                        StatusMessage = $"Неизвестный тип сообщения от сервера: {serverMessage.MessageType}";
                         break;
                 }
             }
@@ -99,6 +123,19 @@ namespace IQStorm.WPFClient.ViewModels
             OnRoomCreatedSuccessfully?.Invoke();
         }
 
+        private void HandleGetMaxNumberOfQuestions(ServerMessage serverMessage)
+        {
+            var getMaxNumberOfQuestionsResponse = JsonSerializer.Deserialize<GetNumberOfQuestionsResponse>(serverMessage.PayloadJson);
+
+            if (getMaxNumberOfQuestionsResponse == null)
+            {
+                StatusMessage = "Некорректный формат данных от сервера.";
+                return;
+            }
+
+            MaxNumberOfQuestions = getMaxNumberOfQuestionsResponse.NumberOfQuestions;
+        }
+
         // реле команда при нажатии на кнопку "отмена"
         [RelayCommand]
         private void CancelRoomCreation()
@@ -113,6 +150,18 @@ namespace IQStorm.WPFClient.ViewModels
         {
             StatusMessage = string.Empty;
 
+            if (!NumberOfQuestions.HasValue)
+            {
+                StatusMessage = "Укажите количество вопросов.";
+                return;
+            }
+
+            if (NumberOfQuestions.Value < 1 || NumberOfQuestions.Value > MaxNumberOfQuestions)
+            {
+                StatusMessage = $"Количество вопросов должно находиться в диапазоне от 1 до {MaxNumberOfQuestions}.";
+                return;
+            }
+
             if (string.IsNullOrWhiteSpace(RoomName))
             {
                 StatusMessage = "Название комнаты обязательно.";
@@ -125,6 +174,7 @@ namespace IQStorm.WPFClient.ViewModels
             {
                 CreatorId = _client.CurrentUserId.Value,
                 RoomName = this.RoomName,
+                NumberOfQuestions = this.NumberOfQuestions.Value,
                 Password = (IsPrivate ? RoomPassword : string.Empty)
             };
 

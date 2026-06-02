@@ -18,6 +18,9 @@ namespace IQStorm.WPFClient.ViewModels
         private string _roomName;
 
         [ObservableProperty]
+        private int _numberOfQuestions;
+
+        [ObservableProperty]
         private ObservableCollection<RoomPageMemberDTO> _members = new();
 
         [ObservableProperty]
@@ -45,7 +48,7 @@ namespace IQStorm.WPFClient.ViewModels
                 });
             };
 
-            GetRoom();
+            _ = GetRoom();
         }
 
         private async Task GetRoom()
@@ -118,6 +121,7 @@ namespace IQStorm.WPFClient.ViewModels
             if (getRoomResponse.Success)
             {
                 RoomName = getRoomResponse.RoomName;
+                NumberOfQuestions = getRoomResponse.NumberOfQuestions;
                 MembersCount = getRoomResponse.RoomMembers.Count;
 
                 Members.Clear();

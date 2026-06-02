@@ -11,7 +11,7 @@ namespace IQStorm.Server.Managers
         private static readonly object _locker = new();
 
         //  создать комнату
-        public static Room? CreateRoom(Guid creatorId, string roomName, string roomPassword, out string error)
+        public static Room? CreateRoom(Guid creatorId, string roomName, int numberOfQuestions, string roomPassword, out string error)
         {
             error = string.Empty;
 
@@ -24,10 +24,20 @@ namespace IQStorm.Server.Managers
                 return null;
             }
 
+            if (!InputValidator.ValidateRoomName(roomName, out string roomNameMsg))
+            {
+                error = roomNameMsg;
+
+                Logger.Log($"Создание комнаты \"{roomName}\" отклонено, название комнаты не соответствует требованиям: {roomNameMsg}", LogType.Warning);
+                
+                return null;
+            }
+
             var room = new Room
             {
                 RoomId = Guid.NewGuid(),
                 RoomName = roomName,
+                NumberOfQuestions = numberOfQuestions,
                 RoomPassword = string.IsNullOrEmpty(roomPassword) ? null : roomPassword,
                 Members = new List<RoomMember>(),
                 RoomStatus = RoomStatus.WaitingPlayers
@@ -144,6 +154,8 @@ namespace IQStorm.Server.Managers
 
             var roomMembers = RoomManager.GetRoomMembersByRoomId(roomId);
 
+            var numberOfQuestions = RoomManager.GetRoomByRoomId(roomId).NumberOfQuestions;
+
             bool isReady = true;
 
             foreach (var roomMember in roomMembers)
@@ -152,9 +164,8 @@ namespace IQStorm.Server.Managers
                 {
                     error = "Не все участники готовы";
                     isReady = false;
+                    break;
                 }
-
-                break;
             }
 
             if (!isReady)
@@ -162,7 +173,7 @@ namespace IQStorm.Server.Managers
                 return false;
             }
 
-            var quizGameId = QuizManager.CreateQuizGame();
+            var quizGameId = QuizManager.CreateQuizGame(numberOfQuestions);
 
             if (!quizGameId.HasValue)
             {

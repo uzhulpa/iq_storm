@@ -28,7 +28,7 @@ namespace IQStorm.WPFClient.Views
         {
             InitializeComponent();
 
-            var viewModel = new TextInputQuestionViewModel(questionDTO);
+            var _viewModel = new TextInputQuestionViewModel(questionDTO);
 
             _viewModel.OnQuizFinished = NavigateToResultsPage;
             _viewModel.OnMultipleChoiseQuestionReceived = NavigateToMultipleChoiseQuestion;
@@ -39,7 +39,7 @@ namespace IQStorm.WPFClient.Views
 
         private void NavigateToResultsPage()
         {
-            //NavigationService?.Navigate(new ResultsPage());
+            NavigationService?.Navigate(new ResultsPage());
         }
 
         private void NavigateToMultipleChoiseQuestion(MultipleChoiseQuestionDTO questionDTO)
